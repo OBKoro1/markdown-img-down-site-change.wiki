@@ -15,11 +15,12 @@ npm i markdown-img-down-site-change
 ### 文档：
 
 [API](https://github.com/OBKoro1/markdown-img-down-site-change/wiki/API)
+
 [更新日志](https://github.com/OBKoro1/markdown-img-down-site-change/wiki/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97)
 
 ### 使用：
 
-在项目中有一个使用[栗子](https://github.com/OBKoro1/markdown-img-down-site-change)如下：
+在项目中有一个使用[栗子](https://github.com/OBKoro1/markdown-img-down-site-change/blob/master/example.js)如下：
 
 ```js
 // example.js
