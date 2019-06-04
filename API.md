@@ -115,7 +115,7 @@ let option = {
 
 ## API:
 
-### `markdownImage.begin(type)`: 
+### `markdownImage.begin(type)`: 下载图片/修改图片链接
 
 * 参数： 
 
@@ -123,10 +123,10 @@ let option = {
  
 * 用法：
 
-  * `markdownImage.begin(down)`下载查找到的失效图片
-  * `markdownImage.begin(replace)`修复失效图片链接(`replace_image_url`)为图片的新地址(`new_image_url`)
+  * `markdownImage.begin('down')`下载查找到的图片
+  * `markdownImage.begin('replace')`修改图片链接(`replace_image_url`)为图片的新地址(`new_image_url`)
 
-### `markdownImage.updateOption(option)` 
+### `markdownImage.updateOption(option)` : 更新脚本配置
 
 option参数跟初始化(`new`)的时候一样，用于更新配置。
 
