@@ -33,7 +33,7 @@ const markdownImage = new markdownImageDown(option)
    * 默认值: `''`，默认不添加后缀
    * 说明：比如github图片：`b/名字?raw=true`，`add_end`: `?raw=true`
 
-#### `var_number`: image图片名前的变量数量
+#### `var_number`: 匹配图片链接的图片名之前的url，值为变量数量
   
 * 类型: `Number`
 * 默认值: 0
@@ -115,16 +115,18 @@ let option = {
 
 ## API:
 
-### `markdownImage.begin(type)`: 下载图片/修改图片链接
-
-* 参数： 
-
-   * { String } type
+### `markdownImage.checkDownImg()`: 下载目标图片(`replace_image_url`)链接
  
 * 用法：
-
-  * `markdownImage.begin('down')`下载查找到的图片
-  * `markdownImage.begin('replace')`修改图片链接(`replace_image_url`)为图片的新地址(`new_image_url`)
+```js
+markdownImage.checkDownImg()
+```
+### `markdownImage.replaceMarkdown()`: 替换目标图片(`replace_image_url`)链接为新的图片链接(`new_image_url`)
+ 
+* 用法：
+```js
+markdownImage.replaceMarkdown()
+```
 
 ### `markdownImage.updateOption(option)` : 更新脚本配置
 
