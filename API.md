@@ -14,6 +14,32 @@ const markdownImageDown = require('markdown-img-down-site-change');
 ```js
 const markdownImage = new markdownImageDown(option)
 ```
+
+## API:
+
+### `markdownImage.checkDownImg()`: 下载目标图片(`replace_image_url`)链接
+ 
+* 用法：
+```js
+markdownImage.checkDownImg()
+```
+### `markdownImage.replaceMarkdown()`: 替换目标图片(`replace_image_url`)链接为新的图片链接(`new_image_url`)
+ 
+* 用法：
+```js
+markdownImage.replaceMarkdown()
+```
+
+### `markdownImage.updateOption(option)` : 更新脚本配置
+
+option参数跟初始化(`new`)的时候一样，用于更新配置。
+
+```js
+markdownImage.updateOption({
+    new_image_url: 'https://xxx.com',
+})
+```
+
 ### option:
 
 > **注意：仔细阅读，以免操作失误导致数据丢失**
@@ -112,28 +138,29 @@ let option = {
 * 为了避免备份项目的时候，markdown文件已经被修改了，导致文件数据损坏，需要间隔一段时间才能修改，当项目过大备份项目时间需要更长时间的时候，可以自定义传入一个值。
 * 只有在脚本在备份项目的时候，这个时间间隔才会生效。
 
+#### `downFileNameCallBack`: 处理下载图片的name
 
-## API:
+* 类型: `function`, 参数：`fileName`图片名字。
+* 默认值: null
+* 返回`fileName`图片名字，用于下载时的图片名字以及替换链接时候的图片名字。
 
-### `markdownImage.checkDownImg()`: 下载目标图片(`replace_image_url`)链接
- 
-* 用法：
-```js
-markdownImage.checkDownImg()
-```
-### `markdownImage.replaceMarkdown()`: 替换目标图片(`replace_image_url`)链接为新的图片链接(`new_image_url`)
- 
-* 用法：
-```js
-markdownImage.replaceMarkdown()
-```
-
-### `markdownImage.updateOption(option)` : 更新脚本配置
-
-option参数跟初始化(`new`)的时候一样，用于更新配置。
+示例：
 
 ```js
-markdownImage.updateOption({
-    new_image_url: 'https://xxx.com',
-})
+替换这个外链：https://user-gold-cdn.xitu.io/2019/5/20/图片名字?w=2024&h=1240&f=png&s=339262
+// 参数fileName = 图片名字?w=2024&h=1240&f=png&s=339262
+let option = {
+    replace_image_url: 'https://user-gold-cdn.xitu.io/',
+    read_markdown_src: './source', // 要查找markdown文件的文件夹地址
+    down_img_src: './juejin', // 下载图片到这个文件夹
+    var_number: 3 // url前半部分的变量数量 比如上面的日期: /2019/5/20/、/2018/6/16/
+    downFileNameCallBack: (fileName) => {
+      // do something：改名字/加图片格式等
+      return fileName
+   }
+}
+下载：./地址/fileName
+修改markdown地址：https://xxx.com/juejin/fileName
 ```
+
+
